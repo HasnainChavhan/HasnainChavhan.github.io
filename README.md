@@ -38,3 +38,7 @@ node --check lab.js
 Configure GitHub Pages for the repository's default branch and root folder. The static site links to all public original project repositories. Demos are labeled as separate local browser implementations, simulations or synthetic examples, not verified hosted Python services. Browser speech synthesis depends on installed voices; some speech engines may use their vendor's service. Never paste sensitive text.
 
 No upstream fork is presented as original work; PR links are direct upstream evidence. No unverifiable production uptime, rankings, or model metrics are advertised.
+
+## Published applications
+
+- [LeadForge research workspace](https://hasnainchavhan.github.io/apps/leadforge/): deployed static build from the `leadforge-ai` repository. Unlike the lab's sample filter, it supports importing validated JSON and exporting the selected records.
