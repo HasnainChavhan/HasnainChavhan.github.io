@@ -18,18 +18,18 @@ The four Render services are on free instances and may spin down, share usage li
 
 | Project | Status | Next integration milestone |
 | --- | --- | --- |
-| [NeuroAgent](https://github.com/HasnainChavhan/neuro-agent) | Hardened local service, CI and Docker build passed | Authenticated per-user document isolation and hosted model capacity |
-| [Code Analysis Engine](https://github.com/HasnainChavhan/Code-Analysis-and-Documentation-Engine) | Source + scoped browser concept demo | Credential handling, repository access controls and integration tests |
-| [Smart Parking](https://github.com/HasnainChavhan/Smart-Parking-System) | Source + parking concept demo | Camera/model validation, database isolation and operational tests |
+| [NexusRAG](https://github.com/HasnainChavhan/neuro-agent) | Hardened local service, CI and Docker build passed | Authenticated per-user document isolation and hosted model capacity |
+| [CodeAtlas](https://github.com/HasnainChavhan/Code-Analysis-and-Documentation-Engine) | Source + scoped browser concept demo | Credential handling, repository access controls and integration tests |
+| [ParkSight](https://github.com/HasnainChavhan/Smart-Parking-System) | Source + parking concept demo | Camera/model validation, database isolation and operational tests |
 | [Catalyst IDE](https://github.com/HasnainChavhan/Catalyst-IDE-The-Ultimate) | Source + workspace concept demo | Isolated execution environment, code execution controls and CI |
 | [CodeLens BI](https://github.com/HasnainChavhan/codelens) | Source + scoped data concept demo | Verify pipeline, BI connections and dataset rights |
 | [Distro Orchestra](https://github.com/HasnainChavhan/distro-orchestra) | Source | Distributed deployment and failure-mode testing |
-| [Secure Audit](https://github.com/HasnainChavhan/secure-audit) | Source | Independent security, fairness and real-data validation; not a lending decision service |
+| [AegisRisk](https://github.com/HasnainChavhan/secure-audit) | Source | Independent security, fairness and real-data validation; not a lending decision service |
 | [ParkSmart Pro](https://github.com/HasnainChavhan/smart-parking-system-Booking) | Source + parking concept demo | Authenticated reservation persistence and concurrency testing |
-| [Local Document QA](https://github.com/HasnainChavhan/AI-Enabled-Document-Questions-Answering-System-main) | Source + retrieval concept demo | Clean reproducible package and data/privacy review |
-| [Kira Reminders](https://github.com/HasnainChavhan/Voice-Enabled-Health-Remainder) | Auth/session and database policy changes, CI passed | Test hosted Supabase policies and reliable scheduling; not a clinical or emergency notification service |
-| [Security Assessment Toolkit](https://github.com/HasnainChavhan/Distributed-Backend-Orchestration-Platform) | Source | Authorized-only local test infrastructure; not an open public scanner |
-| [Algorithms in Python](https://github.com/HasnainChavhan/leetcode-solutions) | Testable practice repository, CI passed | Continue expanding deterministic regression coverage; no server needed |
+| [Kira Local](https://github.com/HasnainChavhan/AI-Enabled-Document-Questions-Answering-System-main) | Source + retrieval concept demo | Clean reproducible package and data/privacy review |
+| [Kira Routine](https://github.com/HasnainChavhan/Voice-Enabled-Health-Remainder) | Auth/session and database policy changes, CI passed | Test hosted Supabase policies and reliable scheduling; not a clinical or emergency notification service |
+| [Sentinel Audit](https://github.com/HasnainChavhan/Distributed-Backend-Orchestration-Platform) | Source | Authorized-only local test infrastructure; not an open public scanner |
+| [AlgoLab](https://github.com/HasnainChavhan/leetcode-solutions) | Testable practice repository, CI passed | Continue expanding deterministic regression coverage; no server needed |
 
 The [interactive lab](https://hasnainchavhan.github.io/lab.html) holds eight browser-only concept implementations. They do not represent full deployments of the corresponding repositories. Upstream forks and private repositories are outside the public portfolio.
 
