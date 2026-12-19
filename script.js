@@ -1,6 +1,6 @@
 "use strict";
 const filters = document.querySelectorAll("[data-filter]");
-const projects = [...document.querySelectorAll(".project")];
+const projects = [...document.querySelectorAll("#projects .project")];
 let category = "All";
 function filterProjects() {
  const query = document.querySelector("#search").value.trim().toLowerCase();
