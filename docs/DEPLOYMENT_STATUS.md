@@ -6,6 +6,7 @@ This is an engineering portfolio: hosted demos are purpose-built, bounded, ficti
 
 | Project | Deployment | Verified workflow |
 | --- | --- | --- |
+| [LedgerBridge](https://github.com/HasnainChavhan/ledgerbridge) | [Live sandbox](https://ledgerbridge-byz1.onrender.com/) | 24 ledger rows, 25 settlement rows; 20 matched groups, 5 exceptions; multi-currency totals; evidence validation, dispute closure and four verified audit events. [13 tests and Docker smoke CI](https://github.com/HasnainChavhan/ledgerbridge/actions/runs/50585829375) passed. |
 | [AegisML](https://github.com/HasnainChavhan/aegisml) | [Live workspace](https://aegisml-churn.onrender.com/) | Trained XGBoost inference, API health and held-out synthetic metrics |
 | [Kira Document Evidence](https://github.com/HasnainChavhan/kira-document-evidence) | [Live workspace](https://kira-document-evidence.onrender.com/) | Extractive evidence retrieval from fictional text, with source labels |
 | [Kira Speech Studio](https://github.com/HasnainChavhan/kira-speech-studio) | [Live workspace](https://kira-multilingual-tts.onrender.com/) | Marathi neural MP3 generation, browser audio and download control |
@@ -14,7 +15,7 @@ This is an engineering portfolio: hosted demos are purpose-built, bounded, ficti
 | [Catalyst IDE](https://github.com/HasnainChavhan/catalyst-ide) | [Live static workspace](https://catalyst-ide.onrender.com/) | Actual syntax parsing: valid sample reports two functions; malformed JavaScript returns a syntax error. Five tests passed. Dependency audit requires remediation. |
 | [LeadForge](https://github.com/HasnainChavhan/leadforge) | [Live browser-only app](https://hasnainchavhan.github.io/apps/leadforge/) | Sample dataset search, custom import and filtering |
 
-The five Render web services (plus one static site) are on free instances and may spin down, share usage limits, and take time to wake. Data is fictional or supplied by the visitor; never upload sensitive content.
+The six Render web services and one Render static site use free hosting. Web services may spin down, share usage limits, and take time to wake. Data is fictional or supplied by the visitor; never upload sensitive content.
 
 ## Other project repositories
 
