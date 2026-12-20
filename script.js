@@ -6,11 +6,11 @@ function filterProjects() {
  const query = document.querySelector("#search").value.trim().toLowerCase();
  let count=0;
  for(const project of projects) {
-  const matches = (category==="All" || project.dataset.category===category) && project.dataset.search.includes(query);
+  const matches = (category==="All" || project.dataset.category===category || (category==="Live" && project.dataset.live==="true")) && project.textContent.toLowerCase().includes(query);
   project.hidden=!matches;
   if(matches) count++;
  }
- document.querySelector("#result-count").textContent = count + (count===1?" project":" projects");
+ document.querySelector("#result-count").textContent = count ? count + (count===1?" project":" projects") : "No matches. Clear the search or choose a different filter.";
 }
 filters.forEach(button=>button.addEventListener("click",()=>{
  category=button.dataset.filter;
