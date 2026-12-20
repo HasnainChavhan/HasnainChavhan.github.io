@@ -41,4 +41,4 @@ No upstream fork is presented as original work; PR links are direct upstream evi
 
 ## Published applications
 
-- [LeadForge research workspace](https://hasnainchavhan.github.io/apps/leadforge/): deployed static build from the `leadforge-ai` repository. Unlike the lab's sample filter, it supports importing validated JSON and exporting the selected records.
+Use the **Live apps** filter to view hosted projects. See the [deployment map](docs/DEPLOYMENT_STATUS.md) for scope, test records and known limits. The LedgerBridge example uses the five amounts from the [sample reconciliation](https://github.com/HasnainChavhan/ledgerbridge#how-the-numbers-reconcile). The amounts in this preview are static and use fictional data.
