@@ -10,9 +10,11 @@ This is an engineering portfolio: hosted demos are purpose-built, bounded, ficti
 | [Kira Document Evidence](https://github.com/HasnainChavhan/Gemini-Powered-Document-Question-Answering-System) | [Live workspace](https://kira-document-evidence.onrender.com/) | Extractive evidence retrieval from fictional text, with source labels |
 | [Kira Speech Studio](https://github.com/HasnainChavhan/Multilingual-Text-To-Speech) | [Live workspace](https://kira-multilingual-tts.onrender.com/) | Marathi neural MP3 generation, browser audio and download control |
 | [PulseETL](https://github.com/HasnainChavhan/pulse-etl) | [Live workspace](https://pulse-etl-workspace.onrender.com/) | Actual normalization, validation and deduplication; 4 received / 2 accepted / 1 rejected / 1 duplicate |
+| [CodeLens BI](https://github.com/HasnainChavhan/codelens) | [Live workspace](https://codelens-bi.onrender.com/) | SQL-backed charts and category selection: 3,288 completed fictional orders reduced to 642 Books orders |
+| [Catalyst IDE](https://github.com/HasnainChavhan/Catalyst-IDE-The-Ultimate) | [Live static workspace](https://catalyst-ide.onrender.com/) | Actual syntax parsing: valid sample reports two functions; malformed JavaScript returns a syntax error. Five tests passed. Dependency audit requires remediation. |
 | [LeadForge](https://github.com/HasnainChavhan/leadforge-ai) | [Live browser-only app](https://hasnainchavhan.github.io/apps/leadforge/) | Sample dataset search, custom import and filtering |
 
-The four Render services are on free instances and may spin down, share usage limits, and take time to wake. Data is fictional or supplied by the visitor; never upload sensitive content.
+The five Render web services (plus one static site) are on free instances and may spin down, share usage limits, and take time to wake. Data is fictional or supplied by the visitor; never upload sensitive content.
 
 ## Other project repositories
 
@@ -21,8 +23,6 @@ The four Render services are on free instances and may spin down, share usage li
 | [NexusRAG](https://github.com/HasnainChavhan/neuro-agent) | Hardened local service, CI and Docker build passed | Authenticated per-user document isolation and hosted model capacity |
 | [CodeAtlas](https://github.com/HasnainChavhan/Code-Analysis-and-Documentation-Engine) | Source + scoped browser concept demo | Credential handling, repository access controls and integration tests |
 | [ParkSight](https://github.com/HasnainChavhan/Smart-Parking-System) | Source + parking concept demo | Camera/model validation, database isolation and operational tests |
-| [Catalyst IDE](https://github.com/HasnainChavhan/Catalyst-IDE-The-Ultimate) | Source + workspace concept demo | Isolated execution environment, code execution controls and CI |
-| [CodeLens BI](https://github.com/HasnainChavhan/codelens) | Source + scoped data concept demo | Verify pipeline, BI connections and dataset rights |
 | [Distro Orchestra](https://github.com/HasnainChavhan/distro-orchestra) | Source | Distributed deployment and failure-mode testing |
 | [AegisRisk](https://github.com/HasnainChavhan/secure-audit) | Source | Independent security, fairness and real-data validation; not a lending decision service |
 | [ParkSmart Pro](https://github.com/HasnainChavhan/smart-parking-system-Booking) | Source + parking concept demo | Authenticated reservation persistence and concurrency testing |
