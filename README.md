@@ -1,4 +1,4 @@
-# Hasnain Chavhan — Engineering portfolio
+# Mo Hasnen Chavhan — Engineering portfolio
 
 Static, responsive portfolio and interactive demo lab. No build step or hosted backend required.
 
