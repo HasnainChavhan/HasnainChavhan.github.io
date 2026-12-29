@@ -1,11 +1,12 @@
 # Portfolio deployment and verification map
 
-This is an engineering portfolio: hosted demos are purpose-built, bounded, fictional-data workspaces rather than customer production systems. All links below were inspected against actual hosted workflows.
+StockRelay uses open bike-share data. Other hosted examples use sample data or accept user-provided inputs. Verification covers the listed workflows.
 
 ## Hosted applications
 
 | Project | Deployment | Verified workflow |
 | --- | --- | --- |
+| [StockRelay](https://github.com/HasnainChavhan/stockrelay) | [Oslo planning desk](https://stockrelay-oslo.onrender.com/) | Checked the GBFS feed, a September 2025 replay and a constrained plan of 54 bikes compared with 49 using nearest first. Proposals only. |
 | [LedgerBridge](https://github.com/HasnainChavhan/ledgerbridge) | [Live sandbox](https://ledgerbridge-byz1.onrender.com/) | 24 ledger rows, 25 settlement rows; 20 matched groups, 5 exceptions; multi-currency totals; evidence validation, dispute closure and four verified audit events. [23 tests and Docker smoke CI](https://github.com/HasnainChavhan/ledgerbridge/actions/runs/50587451262) passed. |
 | [AegisML](https://github.com/HasnainChavhan/aegisml) | [Live workspace](https://aegisml-churn.onrender.com/) | Trained XGBoost inference, API health and held-out synthetic metrics |
 | [Kira Document Evidence](https://github.com/HasnainChavhan/kira-document-evidence) | [Live workspace](https://kira-document-evidence.onrender.com/) | Extractive evidence retrieval from fictional text, with source labels |
