@@ -1,0 +1,32 @@
+name: Workspace journeys
+on:
+  push:
+    paths: ['tools/**', 'scripts/journeys.py', '.github/workflows/workspaces.yml', 'index.html']
+  workflow_dispatch:
+    inputs:
+      public:
+        type: boolean
+        default: false
+        description: Test published Pages site
+permissions:
+  contents: read
+jobs:
+  chrome:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m pip install playwright==1.62.0
+      - run: |
+          python -m http.server 8040 --bind 127.0.0.1 &
+          python scripts/journeys.py
+        env:
+          PUBLIC: ${{ inputs.public }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: views
+          path: '*.png'
+          retention-days: 2
