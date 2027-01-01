@@ -1,0 +1,26 @@
+name: Build public benchmarks
+on:
+  push:
+    paths: ['scripts/benchmarks.py', '.github/workflows/benchmarks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install scikit-learn==1.7.2 openpyxl==3.1.5 xlrd==2.0.2
+      - run: python scripts/benchmarks.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: benchmarks
+          path: output/*.json
+          retention-days: 5
