@@ -1,6 +1,6 @@
 # Mo Hasnen Chavhan — Engineering portfolio
 
-Static, responsive portfolio and interactive demo lab. No build step or hosted backend required.
+Project directory with browser workspaces, public datasets and links to hosted services. No build step or hosted backend required.
 
 - [Portfolio](https://hasnainchavhan.github.io/)
 - [Project directory](https://hasnainchavhan.github.io/#projects)
@@ -18,6 +18,7 @@ Open http://localhost:8000. Use modern browsers. JavaScript is required for proj
 
 ```bash
 node tests.js
+node --test scripts/core.test.mjs
 node --check script.js
 node --check lab.js
 ```
@@ -41,4 +42,6 @@ No upstream fork is presented as original work; PR links are direct upstream evi
 
 ## Published applications
 
-Use the **Live apps** filter to view hosted projects. See the [deployment map](docs/DEPLOYMENT_STATUS.md) for scope, test records and known limits. The LedgerBridge example uses the five amounts from the [sample reconciliation](https://github.com/HasnainChavhan/ledgerbridge#how-the-numbers-reconcile). The amounts in this preview are static and use fictional data.
+Open the [project directory](https://hasnainchavhan.github.io/#projects) or [explore retail data](https://hasnainchavhan.github.io/tools/?app=codelens-bi). The Browser tools filter shows workflows implemented here. See the [deployment map](docs/DEPLOYMENT_STATUS.md) for source attribution, file formats, service boundaries and operating limits.
+
+[Browser tests](scripts/journeys.py) use Chrome and Playwright. Run the site on port 8040 to repeat them locally. The [workflow](.github/workflows/workspaces.yml) includes dependencies. The homepage settlement illustration is fictional.

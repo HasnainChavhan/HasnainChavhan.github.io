@@ -56,7 +56,7 @@ function select(label,values){
  return s
 }
 function metrics(obj){
- return box('metrics',...Object.entries(obj).map(([k,v])=>box('metric',k,el('strong',typeof v==='number'?v.toLocaleString('en-US'):v))))
+ return box('metrics',...Object.entries(obj).map(([k,v])=>box('metric',k,Object.assign(el('strong',typeof v==='number'?v.toLocaleString('en-US'):v),{className:String(v).length>10?'long':''}))))
 }
 function bar(v,max=100){return Object.assign(el('progress'),{max:max||1,value:v})}
 function download(data,ext='json'){
@@ -75,7 +75,7 @@ function grid(headers,rows,render=r=>r){
  let start=0
  function draw(){
   const page=rows.slice(start,start+40)
-  body.replaceChildren(...page.map(r=>el('tr',...render(r).map(v=>el('td',v??'—')))))
+  body.replaceChildren(...page.map(r=>el('tr',...render(r).map((v,i)=>{const cell=el('td',v??'—');cell.dataset.label=headers[i];return cell}))))
   nav.replaceChildren(rows.length?(start+1)+'–'+(start+page.length)+' of '+rows.length:'No matching records')
   if(start)nav.append(button('Previous',()=>{start-=40;draw()}))
   if(start+40<rows.length)nav.append(button('Next',()=>{start+=40;draw()}))
@@ -125,7 +125,7 @@ async function benchmark(){
  const baseline=await data(churn?'churn':'credit')
  let model=baseline
  local()
- const file=field('Optional CSV · label,probability','file',{accept:'.csv'})
+ const file=field('CSV · label,probability','file',{accept:'.csv'})
  const slider=field('Alert threshold','range',{value:50,min:0,max:100})
  const pct=(a,b)=>b?(100*a/b).toFixed(1)+'%':'—'
  function draw(){
@@ -145,7 +145,8 @@ async function sales(){
  const base=await data('retail')
  let rows=base
  local()
- const file=field('Optional CSV · date,market,orders,units,revenue (GBP)','file',{accept:'.csv'})
+ controls.append(el('p','CSV headers: date,market,orders,units,revenue (GBP)'))
+ const file=field('Import sales CSV','file',{accept:'.csv'})
  const market=select('Market',[]),from=field('From','date'),to=field('Through','date')
  function draw(month){
   output.replaceChildren()
@@ -235,7 +236,7 @@ async function parking(){
  controls.append(button('Refresh feed',refresh,true))
  note.append('Contains HDB Carpark Information and Carpark Availability from ',link('data.gov.sg','https://data.gov.sg/'),' · Address list and backup accessed 2 Jan 2027. ',link('Singapore Open Data Licence','https://data.gov.sg/open-data-licence'),'. Car lots only. Refresh before travel. Saved locations stay in this browser. No reservations.')
  await refresh()
- setInterval(()=>{if(!document.hidden&&rows.length)safe(draw)()},60000)
+ setInterval(()=>{if(!document.hidden&&rows.length&&source&&Date.now()-Date.parse(stamp)>900000&&output.firstChild?.textContent.startsWith('Latest'))safe(draw)()},30000)
 }
 
 async function reviews(){
@@ -243,6 +244,7 @@ async function reviews(){
  local()
  const input=field('One English review per line','textarea',{maxLength:200000,placeholder:'Paste reviews here or choose a text file below.'})
  input.parentElement.className='wide'
+ input.oninput=()=>output.replaceChildren()
  const file=field('Load text','file',{accept:'.txt'})
  file.onchange=safe(async()=>{input.value=await read(file);output.replaceChildren()})
  controls.append(button('Analyze reviews',()=>{
@@ -383,8 +385,11 @@ function routine(){
  }
  window.addEventListener('storage',e=>{if(e.key===key){tasks=JSON.parse(e.newValue||'[]');draw()}})
  document.addEventListener('visibilitychange',draw)
- const midnight=new Date();midnight.setHours(24,0,0,0)
- setTimeout(draw,midnight-Date.now()+100)
+ function scheduleReset(){
+  const midnight=new Date();midnight.setHours(24,0,0,0)
+  setTimeout(()=>{draw();scheduleReset()},midnight-Date.now()+100)
+ }
+ scheduleReset()
  note.append('Saved in this browser only. Avoid sensitive details on shared devices. Import the calendar file for daily 15-minute events in local time. Calendar changes do not sync.')
  draw()
 }
@@ -412,6 +417,5 @@ function sortLab(){
 
 const routes={ledgerbridge:ledger,aegisml:benchmark,aegisrisk:benchmark,'codelens-bi':sales,parksight:parking,'parksmart-pro':parking,'distro-orchestra':reviews,'kira-local':documents,nexusrag:documents,codeatlas:code,'sentinel-audit':audit,'kira-routine':routine,algolab:sortLab}
 notice('Opening workspace…')
-routes[app] = routes[app] || sales
 Promise.resolve().then(()=>{notice();return routes[app]()}).
  catch(e=>notice('Unable to open workspace. Check browser storage and reload. '+e.message,true))

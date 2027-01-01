@@ -1,10 +1,10 @@
 # Portfolio deployment and verification map
 
-StockRelay uses open bike-share data. Other hosted examples use sample data or accept user-provided inputs. Verification covers the listed workflows.
+The directory pairs existing hosted apps with focused [browser tools](../tools/) built in this repository. A browser tool is a separate implementation of one workflow, not a deployment of the entire related backend. The original LedgerBridge, AegisML and CodeLens servers below remain available for sample exploration. Free Render instances can sleep or reach quotas.
 
 ## Hosted applications
 
-| Project | Deployment | Verified workflow |
+| Project | Deployment | Previously checked workflow |
 | --- | --- | --- |
 | [StockRelay](https://github.com/HasnainChavhan/stockrelay) | [Oslo planning desk](https://stockrelay-oslo.onrender.com/) | Checked the GBFS feed, a September 2025 replay and a constrained plan of 54 bikes compared with 49 using nearest first. Proposals only. |
 | [LedgerBridge](https://github.com/HasnainChavhan/ledgerbridge) | [Live sandbox](https://ledgerbridge-byz1.onrender.com/) | 24 ledger rows, 25 settlement rows; 20 matched groups, 5 exceptions; multi-currency totals; evidence validation, dispute closure and four verified audit events. [23 tests and Docker smoke CI](https://github.com/HasnainChavhan/ledgerbridge/actions/runs/50587451262) passed. |
@@ -16,25 +16,43 @@ StockRelay uses open bike-share data. Other hosted examples use sample data or a
 | [Catalyst IDE](https://github.com/HasnainChavhan/catalyst-ide) | [Live static workspace](https://catalyst-ide.onrender.com/) | Actual syntax parsing: valid sample reports two functions; malformed JavaScript returns a syntax error. [Eight tests, npm audit and build](https://github.com/HasnainChavhan/catalyst-ide/actions/runs/50587231146) passed. Local browser checks covered backup export, restoration and persistence. |
 | [LeadForge](https://github.com/HasnainChavhan/leadforge) | [Live browser-only app](https://hasnainchavhan.github.io/apps/leadforge/) | Sample dataset search, custom import and filtering |
 
-The six Render web services and one Render static site use free hosting. Web services may spin down, share usage limits, and take time to wake. Data is fictional or supplied by the visitor; never upload sensitive content.
 
-## Other project repositories
+## Browser workspaces
 
-| Project | Status | Next integration milestone |
+| Related repository | Launch | Workflow |
 | --- | --- | --- |
-| [NexusRAG](https://github.com/HasnainChavhan/nexusrag) | Hardened local service, CI and Docker build passed | Authenticated per-user document isolation and hosted model capacity |
-| [CodeAtlas](https://github.com/HasnainChavhan/codeatlas) | Source + scoped browser concept demo | Credential handling, repository access controls and integration tests |
-| [ParkSight](https://github.com/HasnainChavhan/parksight) | Source + parking concept demo | Camera/model validation, database isolation and operational tests |
-| [Distro Orchestra](https://github.com/HasnainChavhan/distro-orchestra) | Source | Distributed deployment and failure-mode testing |
-| [AegisRisk](https://github.com/HasnainChavhan/aegisrisk) | Source | Independent security, fairness and real-data validation; not a lending decision service |
-| [ParkSmart Pro](https://github.com/HasnainChavhan/parksmart-pro) | Source + parking concept demo | Authenticated reservation persistence and concurrency testing |
-| [Kira Local](https://github.com/HasnainChavhan/kira-local) | Source + retrieval concept demo | Clean reproducible package and data/privacy review |
-| [Kira Routine](https://github.com/HasnainChavhan/kira-routine) | Auth/session and database policy changes, CI passed | Test hosted Supabase policies and reliable scheduling; not a clinical or emergency notification service |
-| [Sentinel Audit](https://github.com/HasnainChavhan/sentinel-audit) | Source | Authorized-only local test infrastructure; not an open public scanner |
-| [AlgoLab](https://github.com/HasnainChavhan/algolab) | Testable practice repository, CI passed | Continue expanding deterministic regression coverage; no server needed |
+| [LedgerBridge](https://github.com/HasnainChavhan/ledgerbridge) | [Reconcile payouts](https://hasnainchavhan.github.io/tools/?app=ledgerbridge) | Compare two CSV files by payment reference and currency. Export differences for review. |
+| [AegisML](https://github.com/HasnainChavhan/aegisml) | [Evaluate churn alerts](https://hasnainchavhan.github.io/tools/?app=aegisml) | Measure how a change in threshold affects missed churn and the size of a review queue. |
+| [CodeLens BI](https://github.com/HasnainChavhan/codelens-bi) | [Explore retail sales](https://hasnainchavhan.github.io/tools/?app=codelens-bi) | Filter gross sales by market and date. Open a month to inspect daily totals. |
+| [NexusRAG](https://github.com/HasnainChavhan/nexusrag) | [Find supporting passages](https://hasnainchavhan.github.io/tools/?app=nexusrag) | Rank lines from multiple documents by relevance and export an evidence pack with citations. |
+| [CodeAtlas](https://github.com/HasnainChavhan/codeatlas) | [Map a codebase](https://hasnainchavhan.github.io/tools/?app=codeatlas) | Inspect the composition and largest files of a public GitHub repository without running code. |
+| [ParkSight](https://github.com/HasnainChavhan/parksight) | [Monitor capacity](https://hasnainchavhan.github.io/tools/?app=parksight) | Identify Singapore car parks under pressure and export a watchlist by occupancy. |
+| [Distro Orchestra](https://github.com/HasnainChavhan/distro-orchestra) | [Triage review feedback](https://hasnainchavhan.github.io/tools/?app=distro-orchestra) | Classify a batch of English reviews on your device and inspect the words behind each result. |
+| [AegisRisk](https://github.com/HasnainChavhan/aegisrisk) | [Review forecast errors](https://hasnainchavhan.github.io/tools/?app=aegisrisk) | Compare aggregate errors on historical credit outcomes or your own labelled predictions. |
+| [ParkSmart Pro](https://github.com/HasnainChavhan/parksmart-pro) | [Find a parking space](https://hasnainchavhan.github.io/tools/?app=parksmart-pro) | Look up car lots in Singapore by street or car park code and save frequent stops. |
+| [Kira Local](https://github.com/HasnainChavhan/kira-local) | [Read a document](https://hasnainchavhan.github.io/tools/?app=kira-local) | Find exact phrases in your text, move between matches and hear passages using a device voice. |
+| [Kira Routine](https://github.com/HasnainChavhan/kira-routine) | [Plan your day](https://hasnainchavhan.github.io/tools/?app=kira-routine) | Track daily tasks on this device and export recurring events to your calendar. |
+| [Sentinel Audit](https://github.com/HasnainChavhan/sentinel-audit) | [Review dependency reports](https://hasnainchavhan.github.io/tools/?app=sentinel-audit) | Organize an existing npm audit report by severity and prioritize packages with available fixes. |
+| [AlgoLab](https://github.com/HasnainChavhan/algolab) | [Trace insertion sort](https://hasnainchavhan.github.io/tools/?app=algolab) | Step through your own array and count comparisons and shifts as the sorted prefix grows. |
 
-The [interactive lab](https://hasnainchavhan.github.io/lab.html) holds eight browser-only concept implementations. They do not represent full deployments of the corresponding repositories. Upstream forks and private repositories are outside the public portfolio.
+### Sources and boundaries
 
-## Production-readiness criteria
+- [HDB Carpark Availability](https://api.data.gov.sg/v1/transport/carpark-availability) and [HDB Carpark Information](https://data.gov.sg/datasets/d_23f946fa557947f93a8043bbef41dd09/view), data.gov.sg, accessed 2 January 2027 under the [Singapore Open Data Licence](https://data.gov.sg/open-data-licence). Availability loads on open or refresh. Readings older than 15 minutes are marked historical. Only car lots with plausible counts are shown. An archived snapshot is used on network errors. No booking or camera access.
+- [Online Retail](https://doi.org/10.24432/C5BW33), Daqing Chen. UK store, December 2010 to 9 December 2011. Excludes cancelled invoices and nonpositive quantity or unit price. Gross line amounts are rounded to pence, then aggregated per day and market with distinct invoice counts. The final month is partial.
+- [Iranian Churn](https://doi.org/10.24432/C5JW3Z) and [Default of Credit Card Clients](https://doi.org/10.24432/C55S3H), I. C. Yeh for the latter. Random forests use service activity or payment history, excluding demographic fields. Only aggregate confusion counts at 101 thresholds and ROC AUC are shipped. These historical splits do not establish fairness, calibration or future accuracy. Never use for credit or individual decisions.
+- [Sentiment Labelled Sentences](https://doi.org/10.24432/C57604), Kotzias. English letter tokens appearing in two or more training documents. Local multinomial Naive Bayes sums token log likelihood ratios. Absolute scores below 0.3 go to manual review. Binary accuracy is measured before this rule.
+- These four UCI datasets are used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes are described above. The models use a stratified random 75/25 split with seed 42. [Rebuild script](../scripts/benchmarks.py) and [build dependencies](../.github/workflows/benchmarks.yml). Review generated artifacts before replacing files in tools/data. No automatic dataset publication.
 
-Before handling real customer data or operating as a commercial service, validate authentication and authorization, data isolation and retention, rate limits, dependency/security scanning, load and recovery testing, monitoring and alerting, backup/restore, operating cost and service-level objectives. The hosting demonstrations verify core workflows rather than claim that all of these requirements are complete.
+### Working with files
+
+Use UTF-8 CSV with comma separators and unique headers. Include one record per row. Limits are 4 MB per file, 20,000 rows and 100 columns. Export JSON preserves numbers and text without embedding spreadsheet formulas. Check the result before downstream import.
+
+| Tool | Required headers | Rules |
+| --- | --- | --- |
+| LedgerBridge | reference,currency,amount | Compare signed amounts with up to two decimal places. Repeated references are grouped per currency and flagged even when totals agree. |
+| CodeLens BI | date,market,orders,units,revenue | ISO dates, integer orders and units, nonnegative GBP sales. Use nonoverlapping summaries. |
+| AegisML and AegisRisk | label,probability | Observed binary outcome and positive-class probability. |
+
+Browser workspace files stay in memory. Reload to clear inputs. Exported copies remain on your device. Saved tasks and parking favorites use browser storage shared by the site origin. Use nonsensitive inputs only. GitHub receives public repository names and data.gov.sg receives parking feed requests. Hosted Render applications have separate data handling. No cross-device sync, availability guarantee, payment processing or production compliance certification.
+
+The [original lab](https://hasnainchavhan.github.io/lab.html) remains available for teaching examples.

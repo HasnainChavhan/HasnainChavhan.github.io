@@ -6,7 +6,7 @@ function filterProjects() {
  const query = document.querySelector("#search").value.trim().toLowerCase();
  let count=0;
  for(const project of projects) {
-  const matches = (category==="All" || project.dataset.category===category || (category==="Live" && project.dataset.live==="true")) && project.textContent.toLowerCase().includes(query);
+  const matches = (category==="All" || project.dataset.category===category || (category==="Browser" && project.dataset.browser==="true")) && project.textContent.toLowerCase().includes(query);
   project.hidden=!matches;
   if(matches) count++;
  }

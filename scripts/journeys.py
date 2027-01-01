@@ -30,6 +30,10 @@ with sync_playwright() as pw:
     p.set_default_timeout(7000)
     p.on('pageerror',lambda exc: errors.append(str(exc)))
     try:
+        p.goto(base)
+        expect(p.locator('.project .demo-link')).to_have_count(19)
+        click('Browser tools')
+        expect(p.locator('.project:visible')).to_have_count(13)
         goto('codelens-bi')
         shows('2010-12')
         p.screenshot(path='desktop.png')

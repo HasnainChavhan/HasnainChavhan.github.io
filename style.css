@@ -22,3 +22,6 @@
 .project p.stack{margin-bottom:12px}
 @media(max-width:990px){.hero{grid-template-columns:1fr;gap:24px;padding-block:40px}.hero .intro{max-width:70ch}}
 @media(max-width:480px){.variance-list>div{grid-template-columns:1.5fr .7fr 65px;gap:5px;font-size:12px}.variance-list b{font-size:12px}.feature-links{font-size:13px}.nav-inner nav{justify-content:flex-end}.contribution{flex-wrap:wrap}.hero-role{font-size:18px}.intro{font-size:16px}}
+.links{flex-wrap:wrap;row-gap:10px}
+.project .links .demo-link{display:inline-flex;align-items:center;min-height:42px;border-radius:8px;padding:7px 12px;background:#163b37;color:#87f1d2}
+.project .links .demo-link:hover{background:#245049}
