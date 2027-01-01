@@ -44,4 +44,4 @@ No upstream fork is presented as original work; PR links are direct upstream evi
 
 Open the [project directory](https://hasnainchavhan.github.io/#projects) or [explore retail data](https://hasnainchavhan.github.io/tools/?app=codelens-bi). The Browser tools filter shows workflows implemented here. See the [deployment map](docs/DEPLOYMENT_STATUS.md) for source attribution, file formats, service boundaries and operating limits.
 
-[Browser tests](scripts/journeys.py) use Chrome and Playwright. Run the site on port 8040 to repeat them locally. The [workflow](.github/workflows/workspaces.yml) includes dependencies. The homepage settlement illustration is fictional.
+[Browser tests](scripts/journeys.py) use Chrome and Playwright. Run the site on port 8040 to repeat them locally. The [workflow](.github/workflows/workspaces.yml) includes dependencies. The homepage compares gross UK store sales across all markets, using the UCI monthly aggregates validated by tests.js.

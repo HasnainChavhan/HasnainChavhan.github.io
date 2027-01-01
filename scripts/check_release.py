@@ -40,3 +40,20 @@ if __name__ == '__main__':
     urls=set(urljoin(site,p) for p in re.findall('class="demo-link" href="([^"]+)"', Path('index.html').read_text()) if not p.startswith('tools/'))
     with ThreadPoolExecutor(6) as pool:
         assert all(list(pool.map(check,sorted(urls))))
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(channel='chrome')
+        failures = []
+        for url in sorted(urls):
+            page = browser.new_page()
+            try:
+                page.goto(url, wait_until='domcontentloaded', timeout=90000)
+                page.locator('button:visible, textarea:visible, input:visible, select:visible').first.wait_for(timeout=45000)
+                print('Interactive control', url, page.title(), flush=True)
+            except Exception as exc:
+                print('Failed', url, type(exc).__name__, page.title(), flush=True)
+                failures.append(url)
+            finally:
+                page.close()
+        browser.close()
+        assert not failures, failures

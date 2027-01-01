@@ -26,7 +26,14 @@ for (const card of cards) {
     assert.ok(statusDoc.includes(new URL(url,"https://hasnainchavhan.github.io/").href),url);
   }
 }
-const amounts = [...html.matchAll(/<b>([+−])\$([\d.]+)<\/b>/g)].map(m=>(m[1]==="+"?1:-1)*Number(m[2].replace(".","")));
-assert.equal(amounts.length,5);
-assert.equal(amounts.reduce((a,b)=>a+b,0),5288);
-console.log("Directory, deployment links and sample settlement verified");
+const retail = require('./tools/data/retail.json');
+const bars = [...html.matchAll(/data-month="([^"]+)" data-pence="(\d+)".*?<b>([^<]+)<\/b>/g)];
+assert.equal(bars.length,5);
+const money = new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0});
+for(const [,month,pence,label] of bars) {
+  const amount = retail.filter(([d])=>d.startsWith(month)).reduce((n,row)=>n+row[4],0);
+  assert.equal(amount,Number(pence));
+  assert.equal(label,money.format(amount/100));
+}
+assert.ok(Number(bars.at(-1)[2])>2*Number(bars[0][2]));
+console.log('Directory, deployment links and monthly sales verified');

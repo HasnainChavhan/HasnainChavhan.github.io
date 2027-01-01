@@ -25,3 +25,6 @@
 .links{flex-wrap:wrap;row-gap:10px}
 .project .links .demo-link{display:inline-flex;align-items:center;min-height:42px;border-radius:8px;padding:7px 12px;background:#163b37;color:#87f1d2}
 .project .links .demo-link:hover{background:#245049}
+.spotlight .track{background:#314651;align-self:center;height:8px;border-radius:5px}
+.spotlight .track i{left:0;transform:none;border-radius:5px}
+.spotlight .variance-list>div{grid-template-columns: minmax(68px,.95fr) 1.4fr 85px;min-height:40px}
