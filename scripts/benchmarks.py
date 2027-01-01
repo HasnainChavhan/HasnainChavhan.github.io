@@ -56,7 +56,8 @@ def credit():
 
 def reviews():
     z=uci('331/sentiment+labelled+sentences')
-    pairs=[l.rsplit('\t',1) for p in z.namelist() if p.endswith('_labelled.txt') and '__' not in p for l in z.read(p).decode().splitlines() if l.strip()]
+    pairs=[l.rsplit('\t',1) for p in z.namelist() if p.endswith('_labelled.txt') and '__' not in p for l in z.read(p).decode().splitlines() if '\t' in l and l.rsplit('\t',1)[1] in ('0','1')]
+    assert len(pairs)>2900, len(pairs)
     x,y=zip(*pairs)
     a,b,c,d=train_test_split(x,y,test_size=.25,stratify=y,random_state=42)
     vec=CountVectorizer(token_pattern='[a-z]+',min_df=2)
