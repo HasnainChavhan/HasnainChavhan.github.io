@@ -1,3 +1,6 @@
+import guide from './guide.js'
+import {mount} from './companions.js'
+const tables=new WeakMap()
 import catalog from './catalog.js'
 import {requireValue as check, csv, cents, reconcile, evaluate, rank, classify, trace} from './core.js'
 
@@ -12,7 +15,7 @@ document.querySelector('h1').textContent=title
 $('description').textContent=description
 $('repo').href='https://github.com/HasnainChavhan/'+app
 for(const [id,[label]] of Object.entries(catalog))$('switch').add(new Option(label,id,false,id===app))
-$('switch').onchange=()=>location.search='?app='+$('switch').value
+$('switch').onchange=()=>location.href='?app='+$('switch').value+'#overview'
 
 function el(type,...children){
  const e=document.createElement(type)
@@ -84,6 +87,7 @@ function grid(headers,rows,render=r=>r){
  }
  draw()
  const wrap=box('results',nav,scroll)
+ tables.set(wrap,{headers,rows})
  return wrap
 }
 async function remote(url){
@@ -416,6 +420,144 @@ function sortLab(){
 }
 
 const routes={ledgerbridge:ledger,aegisml:benchmark,aegisrisk:benchmark,'codelens-bi':sales,parksight:parking,'parksmart-pro':parking,'distro-orchestra':reviews,'kira-local':documents,nexusrag:documents,codeatlas:code,'sentinel-audit':audit,'kira-routine':routine,algolab:sortLab}
-notice('Opening workspace…')
-Promise.resolve().then(()=>{notice();return routes[app]()}).
- catch(e=>notice('Unable to open workspace. Check browser storage and reload. '+e.message,true))
+
+const [category,...steps]=guide[app]
+const [,,,,external,launch]=catalog[app]
+const feeds=['parksight','parksmart-pro','stockrelay','codeatlas']
+const benchmarks=['codelens-bi','aegisml','aegisrisk']
+const mode=feeds.includes(app)?'Public data':benchmarks.includes(app)?'Historical data + CSV':app==='kira-routine'?'Browser storage':'On this device'
+const style=feeds.includes(app)?'map':benchmarks.includes(app)||app==='ledgerbridge'?'finance':['codeatlas','sentinel-audit','algolab','pulse-etl'].includes(app)?'developer':'studio'
+document.body.dataset.theme=style
+$('brand').textContent=name
+$('tag').textContent=category+' / Workspace'
+$('switch').add(new Option('Catalyst IDE','catalyst-ide'))
+$('switch').onchange=()=>location.href=$('switch').value==='catalyst-ide'?'https://catalyst-ide.onrender.com/':'?app='+$('switch').value+'#overview'
+
+function cta(label,url,primary=false){
+ const a=link(label,url)
+ a.className='cta'+(primary?' solid':'')
+ return a
+}
+function template(){
+ return button('Download CSV headers',()=>{
+  const url=URL.createObjectURL(new Blob([steps[3]+'\r\n'],{type:'text/csv'}))
+  const a=link('Download',url)
+  a.download=app+'-columns.csv'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(url),20000)
+ })
+}
+if(external)$('host').append(cta(launch,external,true))
+if(steps[3])$('host').append(template())
+function heading(kicker,heading,subtitle){
+ return box('heading',box('kicker',kicker),el('h1',heading),el('p',subtitle))
+}
+function illustration(){
+ const art=box('illustration')
+ art.setAttribute('aria-hidden','true')
+ const drawing={
+ map:'<path d="M15 165 111 205 238 153 346 191 M20 78 116 117 234 68 344 107 M115 18 116 216 M232 15 238 200" stroke-opacity=".28"/><path d="M38 166 87 116 139 144 211 62 302 93" stroke-width="5" stroke-linejoin="round"/><circle cx="38" cy="166" r="12"/><circle cx="139" cy="144" r="9"/><circle cx="302" cy="93" r="28" opacity=".4"/><circle cx="302" cy="93" r="12"/><circle cx="211" cy="62" r="6"/>',
+ finance:'<g transform="translate(28 20)"><path d="M4 182h298 M4 136h298 M4 90h298 M4 44h298" opacity=".2"/><path d="M24 169V132 M82 169V94 M140 169V111 M198 169V74 M256 169V48" stroke-width="32" opacity=".62"/><path d="M24 103 82 65 140 82 198 45 256 19" stroke-width="4"/><circle cx="82" cy="65" r="7"/><circle cx="198" cy="45" r="7"/><circle cx="256" cy="19" r="7"/></g>',
+ developer:'<rect x="32" y="28" width="292" height="176" rx="16"/><path d="M32 67H324 M135 101l-40 32 40 32 M222 101l40 32-40 32 M192 90l-26 88" stroke-width="6"/><circle cx="60" cy="48" r="4"/><circle cx="80" cy="48" r="4"/><circle cx="100" cy="48" r="4"/>',
+ studio:'<g transform="translate(100 21) rotate(10 79 90)"><rect width="155" height="189" rx="16"/><rect x="-20" y="12" width="155" height="189" rx="16" fill="#162f49"/><path d="M8 46h78 M8 70h101 M8 94h87 M8 118h101 M8 142h52" stroke-width="7"/></g><circle cx="235" cy="144" r="34" fill="#162f49"/><path d="M259 169l33 33" stroke-width="10"/>'
+ }
+ // Only fixed illustration strings are parsed as markup.
+ art.innerHTML='<svg viewBox="0 0 360 235" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">'+drawing[style]+'</svg>'
+ return art
+}
+function overview(){
+ const actions=box('row',cta(title,'#workspace',true))
+ if(external)actions.append(cta(launch,external))
+ else actions.append(cta('Read the guide','#guide'))
+ const hero=box('product-hero',box('copy',box('kicker',category),el('h1',name),el('p',description),actions),illustration())
+ const strip=box('strip',el('strong',mode),el('span',tag),link('View project source',$('repo').href))
+ const cards=box('cards')
+ ;['Prepare','Explore','Review'].forEach((label,i)=>{
+  const card=link('',i===0?'#guide':i===1?'#workspace':'#report')
+  card.append(box('number','0'+(i+1)),el('h2',label),el('p',steps[i]),el('strong',['See instructions','Open workspace','View report'][i]+' →'))
+  cards.append(card)
+ })
+ $('overview').replaceChildren(hero,strip,el('h2','How it works'),cards)
+}
+function instructions(){
+ const details=box('instructions')
+ steps.slice(0,3).forEach((s,i)=>details.append(box('step',box('number','0'+(i+1)),el('div',el('strong',['Input','Workflow','Interpretation'][i]),el('p',s)))))
+ const sidebar=box('panel',el('h2','Before you begin'),el('p',mode),el('p',feeds.includes(app)?'The public provider may be unavailable or rate-limited. Check the source and time before acting.':'Use nonsensitive input. Working results reset on reload. Save exports before switching products.'))
+ if(steps[3])sidebar.append(el('code',steps[3]),template())
+ sidebar.append(el('p',link('Methods and limitations','https://github.com/HasnainChavhan/HasnainChavhan.github.io/blob/main/docs/DEPLOYMENT_STATUS.md')))
+ if(external)sidebar.append(el('p','The linked service opens separately. Check its data handling before submitting any files.'),cta(launch,external))
+ $('guide').replaceChildren(heading(name+' / Guide',title,description),box('guide-layout',el('div',details,cta('Start working','#workspace',true)),sidebar))
+}
+function report(){
+ const panel=$('report')
+ panel.replaceChildren(heading(name+' / Report','Workspace report','Results from the current session. Return to the workspace to change the source or settings.'))
+ const items=[...output.querySelectorAll('.results')].map(e=>tables.get(e)).filter(Boolean)
+ if(!output.children.length){
+  panel.append(box('panel',el('h2','No results yet'),el('p',steps[0]),cta(title,'#workspace',true)));return
+ }
+ const summary=box('snapshot')
+ for(const child of output.children){
+  if(child.matches('.metrics,strong,p,.panel'))summary.append(child.cloneNode(true))
+ }
+ if(app==='algolab'){
+  const seq=[...output.querySelectorAll('.tile')].map(n=>Number(n.textContent))
+  items.push({headers:['Position','Value'],rows:seq.map((v,i)=>[i+1,v])})
+ }
+ if(app==='kira-routine'){
+  const rows=[...output.querySelectorAll('.row')].map(r=>[r.querySelector('strong').textContent,[...r.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(''),r.querySelector('button').textContent==='Undo'?'Done':'Open'])
+  items.push({headers:['Time','Task','Status'],rows})
+ }
+ panel.append(summary)
+ const actions=box('row report-actions',cta('Edit inputs','#workspace'),button('Print summary',()=>window.print()))
+ if(items.length)actions.append(button('Export all tables',()=>download({product:name,tables:items})))
+ panel.append(actions)
+ items.forEach(({headers,rows})=>{
+  const search=Object.assign(el('input'),{type:'search',placeholder:'Filter all rows'})
+  const sort=el('select')
+  sort.add(new Option('Original order','-1'))
+  headers.forEach((h,i)=>sort.add(new Option(h,String(i))))
+  const order=el('select')
+  order.add(new Option('Ascending'));order.add(new Option('Descending'))
+  const holder=box('tableview')
+  const compare=new Intl.Collator(undefined,{numeric:true,sensitivity:'base'})
+  function refresh(){
+   const q=search.value.trim().toLowerCase(),i=Number(sort.value)
+   const matches=rows.filter(r=>!q||r.some(v=>String(v??'').toLowerCase().includes(q)))
+   if(i>=0)matches.sort((a,b)=>{
+    const x=a[i],y=b[i]
+    const numeric=v=>v!==null&&v!==''&&Number.isFinite(Number(v))
+    return (order.selectedIndex?-1:1)*(numeric(x)&&numeric(y)?Number(x)-Number(y):compare.compare(String(x),String(y)))
+   })
+   holder.replaceChildren(grid(headers,matches))
+  }
+  search.oninput=sort.onchange=order.onchange=refresh
+  panel.append(el('h2',headers[0]+' details'),box('row report-filter',el('label','Search',search),el('label','Sort by',sort),el('label','Order',order)),holder)
+  refresh()
+ })
+ panel.append(el('p','The printed summary covers metrics and the visible table pages. Use Export all tables for the complete result.'))
+}
+let initialized=false
+async function navigate(){
+ const route=location.hash.slice(1)
+ const page=['guide','overview','report','workspace'].includes(route)?route:'workspace'
+ document.title=name+' · '+(page==='workspace'?title:page[0].toUpperCase()+page.slice(1))
+ document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==page)
+ for(const a of $('navlinks').children){
+  if(a.hash==='#'+page)a.setAttribute('aria-current','page')
+  else a.removeAttribute('aria-current')
+ }
+ if(page==='report')report()
+ window.scrollTo(0,0)
+ if(page!=='workspace'||initialized)return
+ initialized=true
+ notice('Opening workspace…')
+ try{
+  notice()
+  if(routes[app])await routes[app]()
+  else mount({app,controls,output,note,field,button,grid,metrics,local,read,remote,safe,download,el,box,link,notice})
+ }catch(e){notice('Unable to open workspace. Check browser storage and reload. '+e.message,true)}
+ if($('report').hidden===false)report()
+}
+overview();instructions()
+window.addEventListener('hashchange',navigate)
+navigate()

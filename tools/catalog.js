@@ -76,5 +76,45 @@ export default {
     "Trace insertion sort",
     "Step through your own array and count comparisons and shifts as the sorted prefix grows.",
     "Algorithm study"
+  ],
+  "stockrelay": [
+    "StockRelay",
+    "Inspect station capacity",
+    "Track bikes and open docks across Oslo, or audit a GBFS station report from another network.",
+    "Bike operations",
+    "https://stockrelay-oslo.onrender.com/",
+    "Plan transfers"
+  ],
+  "pulse-etl": [
+    "PulseETL",
+    "Prepare an event batch",
+    "Check record structure, isolate repeated events and export a batch for the Python pipeline.",
+    "Data engineering",
+    "https://pulse-etl-workspace.onrender.com/",
+    "Open Python pipeline"
+  ],
+  "kira-document-evidence": [
+    "Kira Document Evidence",
+    "Build an evidence brief",
+    "Extract paragraphs containing a search term with source positions, then assemble a reference list.",
+    "Document research",
+    "https://kira-document-evidence.onrender.com/",
+    "Search PDFs"
+  ],
+  "kira-speech-studio": [
+    "Kira Speech Studio",
+    "Prepare a narration",
+    "Divide a script into recording segments, estimate reading time and preview a local device voice.",
+    "Speech production",
+    "https://kira-multilingual-tts.onrender.com/",
+    "Generate an MP3"
+  ],
+  "leadforge": [
+    "LeadForge",
+    "Organize a company list",
+    "Inspect organization records, identify repeated companies and compare sector coverage.",
+    "Research operations",
+    "https://hasnainchavhan.github.io/apps/leadforge/",
+    "Open company explorer"
   ]
 }

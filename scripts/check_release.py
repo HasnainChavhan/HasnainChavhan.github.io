@@ -30,14 +30,14 @@ if __name__ == '__main__':
     for attempt in range(24):
         try:
             if all(fetch(site+path).strip()==Path(path).read_bytes().strip()
-                   for path in ['index.html','tools/app.js','tools/core.js','tools/workspace.css']):
+                   for path in ['index.html','tools/app.js','tools/companions.js','tools/pages.css','tools/index.html']):
                 break
         except OSError:
             pass
         sleep(10)
     else:
         raise RuntimeError('Pages has not served the expected version yet.')
-    urls=set(urljoin(site,p) for p in re.findall('class="demo-link" href="([^"]+)"', Path('index.html').read_text()) if not p.startswith('tools/'))
+    urls=set(urljoin(site,p) for p in re.findall('data-hosted="true" [^>]*href="([^"]+)"', Path('index.html').read_text()) if not p.startswith('tools/'))
     with ThreadPoolExecutor(6) as pool:
         assert all(list(pool.map(check,sorted(urls))))
     from playwright.sync_api import sync_playwright
