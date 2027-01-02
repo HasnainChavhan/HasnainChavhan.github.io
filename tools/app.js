@@ -324,7 +324,6 @@ function code(){
     .sort((a,b)=>b[2]-a[2])
   label='Local folder · metadata only'
   filter.value=''
-  folder.value=''
   draw()
  })
  let files=[],label=''

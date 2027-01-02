@@ -56,7 +56,7 @@ with sync_playwright() as pw:
             directory=pathlib.Path(tmp)
             (directory/'sample.py').write_text('print(42)')
             (directory/'.env').write_text('excluded')
-            page.locator('input[type=file]').set_input_files(tmp)
+            page.locator('input[type=file]').set_input_files(pathlib.Path(tmp).resolve(),timeout=32000)
             expect(page.locator('#output')).to_contain_text('sample.py')
             expect(page.locator('#output')).not_to_contain_text('.env')
         go('algolab/')
