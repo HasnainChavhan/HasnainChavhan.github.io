@@ -311,18 +311,17 @@ function documents(){
 function code(){
  const repo=field('Public GitHub repository','text',{placeholder:'owner/repository',maxLength:150})
  const filter=field('Filter by path','search')
- const folder=field('Or choose a local folder','file',{multiple:true})
- folder.setAttribute('webkitdirectory','')
+ const folder=field('Or choose local files','file',{multiple:true})
  let request=0
  folder.onchange=safe(()=>{
   request++
   files=[]
   output.replaceChildren()
-  check(folder.files.length<=20000,'Choose a folder with at most 20,000 files.')
+  check(folder.files.length<=20000,'Choose up to 20,000 files.')
   files=Array.from(folder.files,f=>[f.webkitRelativePath||f.name,f.name.match(/\.([^.]+)$/)?.[1].toLowerCase()||'No extension',f.size])
     .filter(([path])=>!path.split('/').some(part=>part.startsWith('.')||part==='node_modules'))
     .sort((a,b)=>b[2]-a[2])
-  label='Local folder · metadata only'
+  label='Local selection · metadata only'
   filter.value=''
   draw()
  })
@@ -348,14 +347,14 @@ function code(){
   try{result=await remote('https://api.github.com/repos/'+slug+'/git/trees/HEAD?recursive=1')}
   catch(error){
    if(current!==request)return
-   throw Error(error.message+' You can also choose a local project folder.')
+   throw Error(error.message+' You can also choose a local project files.')
   }
   if(current!==request)return
   files=result.tree.filter(f=>f.type==='blob').map(f=>[f.path,f.path.split('/').at(-1).match(/\.([^.]+)$/)?.[1].toLowerCase()||'No extension',f.size||0]).sort((a,b)=>b[2]-a[2])
   label=slug+' · '+result.sha.slice(0,10)+(result.truncated?' · Partial tree (GitHub limit)':'')
   notice();draw()
  },true))
- note.append('Load tree sends the public repository name to GitHub. Local folders use file paths and sizes only, excluding hidden entries and node_modules. Review paths before sharing exports.')
+ note.append('Load tree sends the public repository name to GitHub. Local selection uses file names and sizes only. Hidden names are excluded. Review paths before sharing exports.')
 }
 
 function audit(){
