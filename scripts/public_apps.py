@@ -1,5 +1,5 @@
 """Test discovery, clean links, legacy bookmarks, browser privacy and offline use."""
-import os
+import os, tempfile, pathlib
 from playwright.sync_api import sync_playwright, expect
 
 base = 'https://hasnainchavhan.github.io/' if os.getenv('PUBLIC') == 'true' else 'http://127.0.0.1:8040/'
@@ -51,6 +51,14 @@ with sync_playwright() as pw:
         go('#saved')
         click('Delete')
         expect(page.locator('#reports')).to_contain_text('Choose Save report')
+        go('codeatlas/')
+        with tempfile.TemporaryDirectory() as tmp:
+            directory=pathlib.Path(tmp)
+            (directory/'sample.py').write_text('print(42)')
+            (directory/'.env').write_text('excluded')
+            page.locator('input[type=file]').set_input_files(tmp)
+            expect(page.locator('#output')).to_contain_text('sample.py')
+            expect(page.locator('#output')).not_to_contain_text('.env')
         go('algolab/')
         page.locator('#controls input').fill('4,3,2,1')
         click('Start trace')

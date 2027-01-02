@@ -311,6 +311,22 @@ function documents(){
 function code(){
  const repo=field('Public GitHub repository','text',{placeholder:'owner/repository',maxLength:150})
  const filter=field('Filter by path','search')
+ const folder=field('Or choose a local folder','file',{multiple:true})
+ folder.setAttribute('webkitdirectory','')
+ let request=0
+ folder.onchange=safe(()=>{
+  request++
+  files=[]
+  output.replaceChildren()
+  check(folder.files.length<=20000,'Choose a folder with at most 20,000 files.')
+  files=Array.from(folder.files,f=>[f.webkitRelativePath||f.name,f.name.match(/\.([^.]+)$/)?.[1].toLowerCase()||'No extension',f.size])
+    .filter(([path])=>!path.split('/').some(part=>part.startsWith('.')||part==='node_modules'))
+    .sort((a,b)=>b[2]-a[2])
+  label='Local folder · metadata only'
+  filter.value=''
+  folder.value=''
+  draw()
+ })
  let files=[],label=''
  function draw(){
   const list=files.filter(r=>r[0].toLowerCase().includes(filter.value.toLowerCase()))
@@ -328,12 +344,19 @@ function code(){
   const slug=repo.value.trim()
   check(/^[\w-]+\/[\w.-]+$/.test(slug)&&!/(\/\.{1,2})$/.test(slug),'Enter owner/repository.')
   notice('Loading public tree…')
-  const result=await remote('https://api.github.com/repos/'+slug+'/git/trees/HEAD?recursive=1')
+  const current=++request
+  let result
+  try{result=await remote('https://api.github.com/repos/'+slug+'/git/trees/HEAD?recursive=1')}
+  catch(error){
+   if(current!==request)return
+   throw Error(error.message+' You can also choose a local project folder.')
+  }
+  if(current!==request)return
   files=result.tree.filter(f=>f.type==='blob').map(f=>[f.path,f.path.split('/').at(-1).match(/\.([^.]+)$/)?.[1].toLowerCase()||'No extension',f.size||0]).sort((a,b)=>b[2]-a[2])
   label=slug+' · '+result.sha.slice(0,10)+(result.truncated?' · Partial tree (GitHub limit)':'')
   notice();draw()
  },true))
- note.append('Sends the repository name to GitHub. Public API rate limits apply. Sizes include assets and generated files.')
+ note.append('Load tree sends the public repository name to GitHub. Local folders use file paths and sizes only, excluding hidden entries and node_modules. Review paths before sharing exports.')
 }
 
 function audit(){

@@ -3,7 +3,7 @@
 Project directory with browser workspaces, public datasets and links to hosted services. No build step or hosted backend required.
 
 - [Portfolio](https://hasnainchavhan.github.io/)
-- [Project directory](https://hasnainchavhan.github.io/#projects)
+- [Open MHC Tools](https://hasnainchavhan.github.io/tools/) · [Portfolio projects](https://hasnainchavhan.github.io/#projects)
 - [Demo lab](https://hasnainchavhan.github.io/lab.html)
 
 ## Run locally
@@ -42,6 +42,14 @@ No upstream fork is presented as original work; PR links are direct upstream evi
 
 ## Published applications
 
-Open the [project directory](https://hasnainchavhan.github.io/#projects) or [explore retail data](https://hasnainchavhan.github.io/tools/?app=codelens-bi). The Browser tools filter shows workflows implemented here. See the [deployment map](docs/DEPLOYMENT_STATUS.md) for source attribution, file formats, service boundaries and operating limits.
+Open the [project directory](https://hasnainchavhan.github.io/#projects) or [explore retail data](https://hasnainchavhan.github.io/tools/codelens-bi/). The Browser tools filter shows workflows implemented here. See the [deployment map](docs/DEPLOYMENT_STATUS.md) for source attribution, file formats, service boundaries and operating limits.
 
 [Browser tests](scripts/journeys.py) use Chrome and Playwright. Run the site on port 8040 to repeat them locally. The [workflow](.github/workflows/workspaces.yml) includes dependencies. The homepage compares gross UK store sales across all markets, using the UCI monthly aggregates validated by tests.js.
+
+## Public app directory
+
+Use [MHC Tools](https://hasnainchavhan.github.io/tools/) to find a tool, mark favorites or reopen saved reports without an account. All 18 browser workspaces have direct paths under /tools/. Catalyst IDE runs on its own domain. Legacy query links still open the corresponding app.
+
+The service worker stores public app assets and published reference datasets. Live feeds, private reports and file uploads are outside this cache. Reports are saved in IndexedDB only on request and are readable by anyone using the same browser profile. Exports remain the user's responsibility. See [operating limits](docs/DEPLOYMENT_STATUS.md).
+
+After changing scripts/product.html, scripts/worker.template or tools/catalog.js, run node scripts/generate-apps.mjs from the repository root. Commit the generated HTML and worker alongside the change. Run node scripts/generate-apps.mjs --check to catch drift. The browser tests include offline startup, report deletion and isolation between profiles.

@@ -59,7 +59,7 @@ The [original lab](https://hasnainchavhan.github.io/lab.html) remains available 
 
 ## Product pages
 
-Each browser product has four bookmarkable sections. Workspace results remain available as you navigate within the tab. Reports support filtering, sorting, printing and JSON downloads. Direct report URLs start empty until you run the tool in that tab. Reloading or switching products clears temporary results.
+Each browser product has four bookmarkable sections. Workspace results remain available as you navigate within the tab. Reports support filtering, sorting, printing and JSON downloads. Direct report URLs start empty until you run the tool in that tab. Reloading or switching products clears temporary results. Save report explicitly keeps a snapshot of full result tables on this device.
 
 | Overview | Workspace | Results | Instructions |
 | --- | --- | --- | --- |
@@ -87,3 +87,9 @@ Each browser product has four bookmarkable sections. Workspace results remain av
 StockRelay, PulseETL, Kira Document Evidence, Kira Speech Studio and LeadForge include separate links to their existing applications. The browser pages complement them with station capacity analysis, batch preparation, text evidence, narration planning and company-list checks respectively. Results do not automatically transfer between sites.
 
 Station availability from [Oslo City Bike](https://oslobysykkel.no/en/open-data) is distributed under [NLOD 2.0](https://data.norge.no/nlod/en/2.0). Check the feed timestamp before using results.
+
+## Public access
+
+[Launch MHC Tools](https://hasnainchavhan.github.io/tools/) without a login. Favorites and saved reports belong to a browser profile. Saved reports are unencrypted, and deleting one does not remove previously downloaded files. Use the My reports tab to inspect or delete them. Avoid confidential data, particularly on shared devices. Clearing site data deletes local reports, schedules and favorites. No analytics or registration service is required.
+
+The app directory and local operations can run offline once the assets finish caching. Opening live data, the original hosted applications and public GitHub trees requires internet access. CodeAtlas also accepts a local folder for an offline path and size inventory. Offline reports describe data at save time and should not be used as current availability.
