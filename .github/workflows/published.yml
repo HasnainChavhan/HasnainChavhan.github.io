@@ -20,3 +20,7 @@ jobs:
         run: python scripts/journeys.py
         env:
           PUBLIC: 'true'
+      - if: success() || failure()
+        run: python scripts/public_apps.py
+        env:
+          PUBLIC: 'true'

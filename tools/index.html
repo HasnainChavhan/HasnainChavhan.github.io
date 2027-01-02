@@ -3,32 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102638">
+<meta name="description" content="Search free browser tools to explore data, reconcile payments, read documents, review code and plan your day. No account required.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com https://api.data.gov.sg https://gbfs.urbansharing.com; object-src 'none'; form-action 'none'; base-uri 'none'">
-<title>Workspaces · Mo Hasnen Chavhan</title>
-<link rel="stylesheet" href="workspace.css">
-<link rel="stylesheet" href="pages.css">
-<script type="module" src="app.js"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="mark.svg">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="directory.css">
+<title>MHC Tools · App directory</title>
+<script type="module" src="directory.js"></script>
 </head>
 <body>
-<header><nav><a href="#overview" class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 13 20 4l16 9-16 9Z M4 20l16 9 16-9 M4 27l16 9 16-9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/></svg><span id="brand"></span></a>
-<div id="navlinks"><a href="#overview">Overview</a><a href="#workspace">Workspace</a><a href="#report">Report</a><a href="#guide">Guide</a></div>
-<select id="switch" aria-label="Switch project"></select></nav></header>
-<main>
-<section id="overview" hidden></section>
-<section id="workspace">
-<div id="tag"></div><h1></h1><p id="description"></p>
-<div id="host"></div>
-<div id="controls"></div>
-<p role="status" id="notice"></p>
-<section id="output" aria-label="Results"></section>
-<aside id="note"></aside>
+<header><div class="wrap bar"><a class="brand" href="#all"><img src="mark.svg" width="38" height="38" alt="">MHC Tools</a>
+<nav><a href="#all">All apps</a><a href="#favorites">Favorites</a><a href="#saved">My reports</a></nav>
+<button id="install">Install app</button></div></header>
+<main class="wrap">
+<div id="alert" role="status"></div>
+<section id="apps">
+<div class="hero"><div><small>APP DIRECTORY</small>
+<h1>What do you need to do?</h1>
+<p>Choose a tool and start working. Free to use, with no account required.</p></div>
+<label class="finder"><svg viewBox="0 0 24 24" width="23" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input id="search" type="search" placeholder="Search by task or app name" aria-label="Search apps"><kbd>/</kbd></label></div>
+<div id="filters" role="group" aria-label="Filter apps"></div>
+<div class="line"><h2 id="heading">All apps</h2><span id="count" role="status"></span></div>
+<div id="cards"></div>
 </section>
-<section id="report" hidden></section>
-<section id="guide" hidden></section>
-<noscript>Enable JavaScript to process data on this device.</noscript>
+<section id="saved" hidden><small>ON THIS DEVICE</small><h1>My reports</h1>
+<p>Saved copies stay in this browser. Export important reports before clearing site data. Anyone using this browser profile can read them.</p>
+<div id="reports"></div></section>
+<noscript>Enable JavaScript to use the directory. <a href="/#projects">See the project list.</a></noscript>
 </main>
-<footer><a href="../#projects">All products</a><a href="https://github.com/HasnainChavhan/HasnainChavhan.github.io/tree/main/tools">Workspace source</a>
-<a href="https://github.com/HasnainChavhan/HasnainChavhan.github.io/blob/main/docs/DEPLOYMENT_STATUS.md">Data and limitations</a>
-<a id="repo">Related project</a></footer>
+<dialog id="help"><h2>Add MHC Tools to your device</h2>
+<p>On iPhone or iPad, open this page in Safari and choose Share, then Add to Home Screen. In Chrome or Edge, look for Install in the browser menu. If it is missing, bookmark this page.</p>
+<p>After the first successful download, local tools work offline. Live feeds, GitHub and hosted services require a connection.</p>
+<button id="closeHelp">Close</button></dialog>
+<footer class="wrap"><span id="connection">Checking offline access…</span><a href="/#projects">Built by Mo Hasnen Chavhan</a><a href="https://github.com/HasnainChavhan/HasnainChavhan.github.io/blob/main/docs/DEPLOYMENT_STATUS.md">Data and privacy</a></footer>
 </body></html>

@@ -30,7 +30,7 @@ if __name__ == '__main__':
     for attempt in range(24):
         try:
             if all(fetch(site+path).strip()==Path(path).read_bytes().strip()
-                   for path in ['index.html','tools/app.js','tools/companions.js','tools/pages.css','tools/index.html']):
+                   for path in ['index.html','tools/app.js','tools/companions.js','tools/pages.css','tools/index.html','tools/sw.js','tools/directory.js']):
                 break
         except OSError:
             pass

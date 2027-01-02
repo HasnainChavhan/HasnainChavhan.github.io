@@ -8,7 +8,7 @@ errors = []
 
 def goto(app):
     print('Testing',app,flush=True)
-    p.goto(base+'tools/?app='+app)
+    p.goto(base+'tools/'+app+'/')
     expect(p.locator('#switch')).to_have_value(app)
     expect(p.locator('#controls input, #controls textarea').first).to_be_visible(timeout=20000)
     p.set_viewport_size(dict(width=375,height=820))

@@ -1,3 +1,4 @@
+import {saveReport,getReport,registerOffline} from './storage.js'
 import guide from './guide.js'
 import {mount} from './companions.js'
 const tables=new WeakMap()
@@ -5,7 +6,7 @@ import catalog from './catalog.js'
 import {requireValue as check, csv, cents, reconcile, evaluate, rank, classify, trace} from './core.js'
 
 const $=id=>document.getElementById(id)
-const requested=new URLSearchParams(location.search).get('app')
+const requested=document.documentElement.dataset.product
 const app=Object.hasOwn(catalog,requested)?requested:'codelens-bi'
 const [name,title,description,tag]=catalog[app]
 const controls=$('controls'), output=$('output'), note=$('note')
@@ -15,7 +16,7 @@ document.querySelector('h1').textContent=title
 $('description').textContent=description
 $('repo').href='https://github.com/HasnainChavhan/'+app
 for(const [id,[label]] of Object.entries(catalog))$('switch').add(new Option(label,id,false,id===app))
-$('switch').onchange=()=>location.href='?app='+$('switch').value+'#overview'
+
 
 function el(type,...children){
  const e=document.createElement(type)
@@ -95,7 +96,7 @@ async function remote(url){
  check(res.ok,'Request failed ('+res.status+'). Check the source or try again later.')
  return res.json()
 }
-const data=k=>remote('./data/'+k+'.json')
+const data=k=>remote('/tools/data/'+k+'.json')
 async function read(input){
  const f=input.files[0]
  check(f,'Choose a file first.')
@@ -430,8 +431,10 @@ const style=feeds.includes(app)?'map':benchmarks.includes(app)||app==='ledgerbri
 document.body.dataset.theme=style
 $('brand').textContent=name
 $('tag').textContent=category+' / Workspace'
+$('switch').add(new Option('All apps','all'),0)
 $('switch').add(new Option('Catalyst IDE','catalyst-ide'))
-$('switch').onchange=()=>location.href=$('switch').value==='catalyst-ide'?'https://catalyst-ide.onrender.com/':'?app='+$('switch').value+'#overview'
+$('switch').value=app
+$('switch').onchange=()=>location.href=$('switch').value==='catalyst-ide'?'https://catalyst-ide.onrender.com/':$('switch').value==='all'?'/tools/':'/tools/'+$('switch').value+'/'
 
 function cta(label,url,primary=false){
  const a=link(label,url)
@@ -488,11 +491,12 @@ function instructions(){
  if(external)sidebar.append(el('p','The linked service opens separately. Check its data handling before submitting any files.'),cta(launch,external))
  $('guide').replaceChildren(heading(name+' / Guide',title,description),box('guide-layout',el('div',details,cta('Start working','#workspace',true)),sidebar))
 }
+let savedCopy=null
 function report(){
  const panel=$('report')
  panel.replaceChildren(heading(name+' / Report','Workspace report','Results from the current session. Return to the workspace to change the source or settings.'))
  const items=[...output.querySelectorAll('.results')].map(e=>tables.get(e)).filter(Boolean)
- if(!output.children.length){
+ if(!savedCopy&&!output.children.length){
   panel.append(box('panel',el('h2','No results yet'),el('p',steps[0]),cta(title,'#workspace',true)));return
  }
  const summary=box('snapshot')
@@ -507,9 +511,23 @@ function report(){
   const rows=[...output.querySelectorAll('.row')].map(r=>[r.querySelector('strong').textContent,[...r.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(''),r.querySelector('button').textContent==='Undo'?'Done':'Open'])
   items.push({headers:['Time','Task','Status'],rows})
  }
- panel.append(summary)
- const actions=box('row report-actions',cta('Edit inputs','#workspace'),button('Print summary',()=>window.print()))
+ if(savedCopy){
+  panel.replaceChildren(heading(name+' / Saved report',savedCopy.title,'Snapshot from '+new Date(savedCopy.time).toLocaleString()+'. These are historical results saved on this device.'))
+  items.splice(0,items.length,...savedCopy.tables)
+ }else panel.append(summary)
+ const actions=box('row report-actions',cta(savedCopy?'Start new analysis':'Edit inputs','#workspace'),button('Print summary',()=>window.print()))
  if(items.length)actions.append(button('Export all tables',()=>download({product:name,tables:items})))
+ if(items.length&&!savedCopy){
+  const saveStatus=el('span')
+  saveStatus.setAttribute('role','status')
+  actions.append(button('Save report',async()=>{
+   try{
+    const id=await saveReport(app,items)
+    if(id)saveStatus.replaceChildren('Saved on this device. ',link('My reports','/tools/#saved'))
+   }catch(err){saveStatus.textContent=err.message||'Unable to save. Export your report instead.'}
+  },true),saveStatus)
+ }
+ actions.append(cta('My reports','/tools/#saved'))
  panel.append(actions)
  items.forEach(({headers,rows})=>{
   const search=Object.assign(el('input'),{type:'search',placeholder:'Filter all rows'})
@@ -546,7 +564,23 @@ async function navigate(){
   if(a.hash==='#'+page)a.setAttribute('aria-current','page')
   else a.removeAttribute('aria-current')
  }
- if(page==='report')report()
+ if(page==='report'){
+  const id=new URLSearchParams(location.search).get('saved')
+  if(id){
+   try{
+    const stored=await getReport(id)
+    if(!stored||stored.app!==app)throw Error()
+    savedCopy=stored
+   }catch{
+    $('report').replaceChildren(heading(name,'Report unavailable','Open this link in the browser where the report was saved.'),cta('My reports','/tools/#saved'))
+    return
+   }
+  }
+  report()
+ }else if(location.search.includes('saved=')){
+  savedCopy=null
+  history.replaceState(null,'',location.pathname+location.hash)
+ }
  window.scrollTo(0,0)
  if(page!=='workspace'||initialized)return
  initialized=true
@@ -558,6 +592,15 @@ async function navigate(){
  }catch(e){notice('Unable to open workspace. Check browser storage and reload. '+e.message,true)}
  if($('report').hidden===false)report()
 }
+registerOffline().catch(()=>{})
 overview();instructions()
+const share=button('Share app',async()=>{
+ const url=location.origin+location.pathname
+ try{
+  if(navigator.share)await navigator.share({title:name,url})
+  else{await navigator.clipboard.writeText(url);share.textContent='Link copied'}
+ }catch(e){if(e.name!=='AbortError')prompt('Copy the app link',url)}
+})
+$('overview').querySelector('.strip').append(share)
 window.addEventListener('hashchange',navigate)
 navigate()

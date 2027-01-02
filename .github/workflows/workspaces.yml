@@ -18,10 +18,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - run: node scripts/generate-apps.mjs --check
       - run: node --test scripts/core.test.mjs
       - run: python -m pip install playwright==1.62.0
       - run: |
           python -m http.server 8040 --bind 127.0.0.1 &
+          python scripts/public_apps.py
           python scripts/journeys.py
         env:
           PUBLIC: ${{ inputs.public }}

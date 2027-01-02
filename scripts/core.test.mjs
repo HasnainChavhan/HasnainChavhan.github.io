@@ -8,8 +8,8 @@ test('all workspaces have a direct link and documented scope',()=>{
  const page=fs.readFileSync('index.html','utf8')
  const docs=fs.readFileSync('docs/DEPLOYMENT_STATUS.md','utf8')
  for(const id of Object.keys(catalog)){
-  assert.ok(page.includes('tools/?app='+id+'#overview"'))
-  for(const page of ['overview','guide','report','workspace'])assert.ok(docs.includes('tools/?app='+id+'#'+page+')'))
+  assert.ok(page.includes('tools/'+id+'/#overview"'))
+  for(const page of ['overview','guide','report','workspace'])assert.ok(docs.includes('tools/'+id+'/#'+page+')'))
  }
 })
 test('quoted delimiters, escaped quotes, BOM, line endings',()=>{
